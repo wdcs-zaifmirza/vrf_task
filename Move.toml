@@ -1,0 +1,21 @@
+[package]
+name = "vrf_task"
+version = "1.0.0"
+authors = []
+
+[addresses]
+zaif_addr = "0x818325d7bb28ad447de8878df65817cf025f6ef3c8a50322b4838a656fdeb811"
+
+[dev-addresses]
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.SupraVrf]
+git = "https://github.com/Entropy-Foundation/vrf-interface"
+subdir = "supra/testnet"
+rev = "master"  
+
+[dev-dependencies]
