@@ -6,8 +6,14 @@ module zaif_addr::random {
     use std::string;
     use std::option::{Option, Self};
     use std::vector;
+    use std::signer;
 
     const ADMIN_ADDR: address = @zaif_addr;
+
+    /// Only Admin can call this function
+    const E_NOT_ADMIN: u64 = 1;
+    /// Invalid Min/Max Range
+    const E_INVALID_RANGE: u64 = 2;
 
     struct ModuleIdentifier has store {}
 
@@ -31,11 +37,12 @@ module zaif_addr::random {
     }
 
     entry fun init_rng_table(owner: &signer){
+        assert!(signer::address_of(owner) == ADMIN_ADDR, E_NOT_ADMIN);
         move_to(owner, RngTable { requests: table::new() });
     }
 
     public entry fun get_random_number(min_range: u64, max_range: u64) acquires RngTable, PermitCap {
-
+        assert!(min_range < max_range, E_INVALID_RANGE);
         let permit = borrow_global<PermitCap>(ADMIN_ADDR);
         let callback_function = string::utf8(b"callback");
 
@@ -93,7 +100,7 @@ module zaif_addr::random {
         if (table::contains(&store.requests, nonce)) {
             table::borrow(&store.requests, nonce).result
         } else {
-            option::none()
+            option::none()          
         }
     }
 }
